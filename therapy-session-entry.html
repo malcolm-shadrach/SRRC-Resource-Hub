@@ -8,88 +8,127 @@
 <style>
 :root{
   --bg:#FFFFFF; --surface:#FFFFFF; --ink:#0A0A0A; --muted:#575757; --line:#E2E2E2; --line-strong:#B8B8B8;
-  --orange:#F26A1B; --orange-ink:#0A0A0A; --chip-dark:#0A0A0A; --chip-dark-ink:#FFFFFF;
+  --orange:#F26A1B; --orange-ink:#0A0A0A; --chip-dark:#0A0A0A; --chip-dark-ink:#FFFFFF; --danger:#B3261E; --warn-bg:#FFF1E6;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0A0A0A; --surface:#161616; --ink:#FFFFFF; --muted:#ABABAB; --line:#2C2C2C; --line-strong:#4A4A4A;
-    --chip-dark:#FFFFFF; --chip-dark-ink:#0A0A0A;
+    --chip-dark:#FFFFFF; --chip-dark-ink:#0A0A0A; --danger:#FF8A80; --warn-bg:#2A1B10;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0A0A0A; --surface:#161616; --ink:#FFFFFF; --muted:#ABABAB; --line:#2C2C2C; --line-strong:#4A4A4A;
-  --chip-dark:#FFFFFF; --chip-dark-ink:#0A0A0A;
+  --chip-dark:#FFFFFF; --chip-dark-ink:#0A0A0A; --danger:#FF8A80; --warn-bg:#2A1B10;
 }
 html{background:#0A0A0A;scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:light dark}
 *,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Archivo","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;min-height:100vh}
 .wrap{max-width:880px;margin:0 auto;padding:0 20px}
 .top{background:#0A0A0A;color:#FFFFFF;border-bottom:6px solid var(--orange)}
 .head{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;padding-top:36px;padding-bottom:28px}
 h1{font-size:2.6rem;line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-size:1.4rem;line-height:1.2;margin:0 0 4px;font-weight:800}
 .sub{margin:0;color:#D0D0D0;max-width:52ch}
 .stats{display:flex;flex-wrap:wrap;gap:10px}
 .stat{display:flex;align-items:baseline;gap:8px;background:var(--orange);color:var(--orange-ink);padding:10px 16px;border-radius:6px}
 .stat strong{font-size:2rem;line-height:1;font-weight:800}
 .stat span{font-weight:600}
 main{padding-top:24px;padding-bottom:48px}
-.controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:end}
+label,.lbl{font-size:.85rem;font-weight:600;color:var(--muted)}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.field>label,.field>span.lbl{font-size:.85rem;font-weight:600;color:var(--muted)}
-input[type=search],input[type=date]{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line-strong);border-radius:6px;padding:10px 12px;min-height:46px;width:100%}
-.seg{display:flex;border:1.5px solid var(--line-strong);border-radius:6px;overflow:hidden;min-height:46px}
-.seg button{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:0;border-right:1.5px solid var(--line-strong);padding:0 14px;cursor:pointer;white-space:nowrap}
+input[type=search],input[type=date],input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{
+  font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line-strong);border-radius:6px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn{font:inherit;font-weight:700;color:var(--ink);background:var(--surface);border:1.5px solid var(--line-strong);border-radius:6px;padding:8px 16px;min-height:44px;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:#0A0A0A}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+.btn.small{min-height:36px;padding:4px 12px;font-size:.9rem}
+.card{border:1.5px solid var(--line);border-radius:8px;background:var(--surface);padding:20px;max-width:440px;margin:24px auto}
+.card form{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;color:var(--ink)}
+.check input{width:20px;height:20px}
+.err{color:var(--danger);font-weight:600;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface)}
+.bar .who{min-width:0;overflow-wrap:anywhere}
+.bar .who small{display:block;color:var(--muted)}
+.bar .btns{display:flex;flex-wrap:wrap;gap:8px}
+.admin-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px;padding:12px 14px;border:1.5px dashed var(--orange);border-radius:6px}
+.banner{margin:0 0 14px;padding:10px 14px;border-left:6px solid var(--orange);background:var(--warn-bg);border-radius:4px}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:1.5px solid var(--line-strong);border-radius:6px;overflow:hidden;min-height:46px}
+.seg button{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:0;border-right:1.5px solid var(--line-strong);padding:0 14px;min-height:44px;cursor:pointer;white-space:nowrap}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-input:focus-visible,.seg button:focus-visible,a.row:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .count{margin:18px 0 10px;color:var(--muted);font-size:.9rem}
-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-a.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:8px 18px;align-items:center;padding:16px 18px;background:var(--surface);border:1.5px solid var(--line);border-left:8px solid var(--orange);border-radius:6px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
-a.row:hover{border-color:var(--ink);border-left-color:var(--orange);transform:translateX(2px)}
+ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+li.item{display:flex;gap:8px;align-items:stretch}
+button.row{flex:1;min-width:0;text-align:left;font:inherit;color:inherit;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:8px 18px;align-items:center;padding:16px 18px;background:var(--surface);border:1.5px solid var(--line);border-left:8px solid var(--orange);border-radius:6px;cursor:pointer;transition:border-color .15s,transform .15s}
+button.row:hover{border-color:var(--ink);border-left-color:var(--orange);transform:translateX(2px)}
+button.row:disabled{opacity:.55;cursor:default;transform:none}
+li.item.archived button.row{border-left-color:var(--line-strong)}
 .name{font-weight:800;font-size:1.2rem;line-height:1.2}
 .meta{color:var(--muted);font-size:.9rem;margin-top:2px}
-.find{font-size:.95rem}
+.find{font-size:.95rem;overflow-wrap:anywhere}
 .act{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .chip{padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:600;background:var(--chip-dark);color:var(--chip-dark-ink);white-space:nowrap}
 .chip.malcolm{background:var(--orange);color:var(--orange-ink)}
-.open-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;color:var(--muted);transition:color .15s,transform .15s}
-.open-icon svg{width:18px;height:18px;stroke:currentColor}
-a.row:hover .open-icon{color:var(--orange);transform:translate(2px,-2px)}
+.today{display:flex;gap:6px}
+.dchip{padding:1px 8px;border-radius:4px;font-size:.78rem;font-weight:700;border:1.5px solid var(--line-strong);color:var(--muted)}
+.dchip.done{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.edit{align-self:stretch}
 .empty{padding:24px;border:1.5px dashed var(--line-strong);border-radius:6px;color:var(--muted)}
 .note{margin-top:28px;font-size:.85rem;color:var(--muted);max-width:70ch}
-@media (prefers-reduced-motion:reduce){a.row{transition:none}a.row:hover{transform:none}}
+dialog{border:1.5px solid var(--ink);border-radius:10px;background:var(--surface);color:var(--ink);padding:0;width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dlg{padding:20px;overflow:auto;max-height:calc(100vh - 28px);display:flex;flex-direction:column;gap:14px}
+.dlg-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dlg-close{font:inherit;font-size:1.3rem;line-height:1;background:none;border:1.5px solid var(--line-strong);color:var(--ink);border-radius:50%;width:40px;height:40px;cursor:pointer;flex:none}
+details.prefill{border:1.5px solid var(--line);border-radius:6px;padding:10px 14px}
+details.prefill summary{cursor:pointer;font-weight:700}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0 0;font-size:.95rem}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.pick{display:grid;gap:8px}
+.pick.two{grid-template-columns:1fr 1fr}
+.pick.ten{grid-template-columns:repeat(5,1fr)}
+.pick label{margin:0;display:flex;align-items:center;justify-content:center;min-height:46px;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);font-weight:700;font-size:1rem;cursor:pointer}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick input:checked+span{background:var(--ink);color:var(--bg)}
+.pick input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.pick label{padding:0}
+.pick label span{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border-radius:4px}
+.warn{margin:0;padding:10px 14px;border-left:6px solid var(--orange);background:var(--warn-bg);border-radius:4px;font-size:.95rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-weight:400;color:var(--muted);font-size:.8rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:#0A0A0A;color:#fff;border:1.5px solid var(--orange);padding:12px 20px;border-radius:6px;font-weight:700;z-index:2000;transition:transform .25s;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){button.row,.toast{transition:none}button.row:hover{transform:none}}
 @media (max-width:680px){
   body{font-size:16px}
   .wrap{padding-left:16px;padding-right:16px}
   .head{align-items:flex-start;padding-top:24px;padding-bottom:20px}
   h1{font-size:2rem}
-  .sub{font-size:.95rem}
   .stat{padding:8px 12px}
-  main{padding-top:18px;padding-bottom:max(32px,env(safe-area-inset-bottom,32px))}
-  .controls{grid-template-columns:1fr;gap:12px}
-  input[type=search],input[type=date]{min-height:48px;font-size:16px}
-  .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
-  .seg button{min-width:0;min-height:48px;padding:6px 4px;white-space:normal;line-height:1.15}
-  .count{margin-top:14px}
-  ul{gap:8px}
-  a.row{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:14px 14px 12px;border-left-width:6px}
-  a.row:hover{transform:none}
-  .name{font-size:1.1rem}
-  .meta{line-height:1.35}
-  .find{grid-column:1/-1;overflow-wrap:anywhere}
-  .act{grid-column:2;grid-row:1;flex-direction:column;align-items:center;justify-self:end;gap:6px}
-  .chip{min-height:28px;display:inline-flex;align-items:center}
-  .open-icon{width:28px;height:28px}
+  .controls{grid-template-columns:1fr}
+  input,select,textarea{font-size:16px}
+  .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+  .seg button{min-width:0;padding:6px 4px;white-space:normal;line-height:1.15}
+  button.row{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:14px 14px 12px;border-left-width:6px}
+  button.row:hover{transform:none}
+  .find{grid-column:1/-1}
+  .act{grid-column:2;grid-row:1;align-items:center}
+  .row2{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
 }
 @media (max-width:420px){
-  .wrap{padding-left:12px;padding-right:12px}
-  .head{gap:14px}
   h1{font-size:1.75rem}
-  .stat strong{font-size:1.65rem}
   .stat{width:100%;justify-content:center}
-  .seg button{font-size:.82rem}
-  a.row{padding-left:12px;padding-right:12px}
+  .pick.ten{grid-template-columns:repeat(5,1fr)}
 }
 </style>
 </head>
@@ -97,93 +136,507 @@ a.row:hover .open-icon{color:var(--orange);transform:translate(2px,-2px)}
 <header class="top"><div class="wrap head">
   <div>
     <h1>FORM DASHBOARD</h1>
-    <p class="sub">Last Edited - Dr. Malcolm Shadrach (OT) | 18/11/26</p>
+    <p class="sub">Dr. Malcolm Shadrach (OT) | Live from the Master sheet</p>
   </div>
-  <div class="stats">
+  <div class="stats" id="stats" hidden>
     <div class="stat"><strong id="inpatient">0</strong><span>in-patients</span></div>
     <div class="stat"><strong id="outpatient">0</strong><span>out-patients</span></div>
   </div>
 </div></header>
-<main class="wrap">
-  <div class="controls">
-    <div class="field"><label for="q">Find a patient</label><input id="q" type="search" placeholder="Start typing a name" autocomplete="off"></div>
-    <div class="field"><span class="lbl" id="faclbl">Faculty</span>
-      <div class="seg" role="group" aria-labelledby="faclbl">
-        <button type="button" data-f="" aria-pressed="true">All</button>
-        <button type="button" data-f="Dr. Kavin" aria-pressed="false">Dr. Kavin</button>
-        <button type="button" data-f="Dr. Malcolm" aria-pressed="false">Dr. Malcolm</button>
-      </div></div>
-    <div class="field"><label for="date">Date of Previous Assessment (used in every form)</label><input id="date" type="date"></div>
-  </div>
 
-  <p class="count" id="count" aria-live="polite"></p>
-  <ul id="list"></ul>
-  <p class="note">Last Edited - Dr. Malcolm Shadrach (OT) | 18/11/26</p>
+<main class="wrap">
+  <!-- Sign in -->
+  <section class="card" id="auth">
+    <h2>Sign in</h2>
+    <p class="meta">Use the email registered for you. Your name and designation are filled in automatically.</p>
+    <form id="authForm" autocomplete="on">
+      <div class="field"><label for="authEmail">Registered email</label><input id="authEmail" type="email" name="email" autocomplete="username" required></div>
+      <div class="field"><label for="authPin">PIN</label><input id="authPin" type="password" name="pin" inputmode="numeric" autocomplete="current-password" required></div>
+      <label class="check"><input type="checkbox" id="authRemember" checked> Keep me signed in on this device</label>
+      <p class="err" id="authErr" role="alert" hidden></p>
+      <button class="btn primary" id="authBtn" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <!-- App -->
+  <section id="app" hidden>
+    <div class="bar">
+      <div class="who"><strong id="whoName"></strong><small id="whoRole"></small></div>
+      <div class="btns">
+        <button class="btn small" id="adminToggle" type="button" aria-pressed="false" hidden>Admin mode</button>
+        <button class="btn small" id="refreshBtn" type="button">Refresh</button>
+        <button class="btn small" id="signOutBtn" type="button">Sign out</button>
+      </div>
+    </div>
+
+    <div class="admin-tools" id="adminTools" hidden>
+      <button class="btn small primary" id="addBtn" type="button">+ Add patient</button>
+      <button class="btn small" id="bulkDateBtn" type="button">Set assessment date for all</button>
+      <label class="check"><input type="checkbox" id="showArchived"> Show archived</label>
+    </div>
+
+    <p class="banner" id="banner" hidden></p>
+
+    <div class="controls">
+      <div class="field"><label for="q">Find a patient</label><input id="q" type="search" placeholder="Start typing a name" autocomplete="off"></div>
+      <div class="field"><span class="lbl" id="faclbl">Faculty</span><div class="seg" id="seg" role="group" aria-labelledby="faclbl"></div></div>
+    </div>
+
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="list" id="list"></ul>
+    <p class="note">FN / AN badges show whether a Forenoon / Afternoon session has already been logged today. Each patient gets a separate entry for each daytime.</p>
+  </section>
 </main>
 
+<!-- Session dialog -->
+<dialog id="sessionDlg" aria-labelledby="sTitle">
+  <form class="dlg" id="sessionForm" novalidate>
+    <div class="dlg-head">
+      <div><h2 id="sTitle"></h2><div class="meta" id="sMeta"></div></div>
+      <button class="dlg-close" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+    <details class="prefill"><summary>Prefilled details</summary><dl class="kv" id="sKv"></dl></details>
+    <div class="meta" id="sLogging"></div>
+
+    <fieldset style="border:0;padding:0;margin:0">
+      <legend class="lbl" style="padding:0 0 6px">Daytime</legend>
+      <div class="pick two" id="dayPick"></div>
+    </fieldset>
+    <p class="warn" id="sWarn" hidden></p>
+
+    <div class="field"><label for="sIntervention">Intervention</label><textarea id="sIntervention" maxlength="2000" required></textarea></div>
+
+    <fieldset style="border:0;padding:0;margin:0">
+      <legend class="lbl" style="padding:0 0 6px">Patient cooperation <span class="hint">(1 = least, 10 = best)</span></legend>
+      <div class="pick ten" id="coopPick"></div>
+    </fieldset>
+
+    <p class="err" id="sErr" role="alert" hidden></p>
+    <div class="actions">
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn primary" id="sSubmit" type="submit">Submit session</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Patient dialog (admin) -->
+<dialog id="patientDlg" aria-labelledby="pTitle">
+  <form class="dlg" id="patientForm" novalidate>
+    <div class="dlg-head">
+      <h2 id="pTitle"></h2>
+      <button class="dlg-close" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+    <div class="field"><label for="pName">Patient name</label><input id="pName" type="text" maxlength="80" required></div>
+    <div class="row2">
+      <div class="field"><label for="pAge">Age</label><input id="pAge" type="number" min="0" max="120" step="1" inputmode="numeric" required></div>
+      <div class="field"><label for="pSex">Sex</label><select id="pSex"><option>Male</option><option>Female</option><option>Other</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="pStatus">Admission status</label><select id="pStatus"><option>In-patient</option><option>Out-patient</option></select></div>
+      <div class="field"><label for="pFaculty">Faculty lead</label><input id="pFaculty" type="text" list="facList" maxlength="60" required><datalist id="facList"></datalist></div>
+    </div>
+    <div class="field"><label for="pDate">Date of previous assessment</label><input id="pDate" type="date"></div>
+    <div class="field"><label for="pFindings">Assessment findings <span class="hint">(one per line)</span></label><textarea id="pFindings" maxlength="3000"></textarea></div>
+    <div class="field"><label for="pGoals">Goals <span class="hint">(one per line)</span></label><textarea id="pGoals" maxlength="3000"></textarea></div>
+    <p class="err" id="pErr" role="alert" hidden></p>
+    <div class="actions">
+      <button class="btn danger" id="pArchive" type="button" hidden>Archive (discharged)</button>
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn primary" id="pSave" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Bulk date dialog (admin) -->
+<dialog id="dateDlg" aria-labelledby="dTitle">
+  <form class="dlg" id="dateForm" novalidate>
+    <div class="dlg-head">
+      <h2 id="dTitle">Monthly reassessment date</h2>
+      <button class="dlg-close" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+    <p class="meta" id="dInfo"></p>
+    <div class="field"><label for="dDate">New date of previous assessment</label><input id="dDate" type="date" required></div>
+    <p class="err" id="dErr" role="alert" hidden></p>
+    <div class="actions">
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn primary" id="dSave" type="submit">Apply to all active patients</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfsCKihOQ5Uf5benRMDo3GYTd2jANXfW1gLHBENosgthFwuGA/viewform";
-var P = [
- {n:"Ramkanth",a:38,s:"Male",f:"Dr. Kavin",find:["MMT - 3 in Left Upper limb (Global)","FIST - 0/56"],g:["To improve ROM of Left Upper Limb","To improve sitting balance"]},
- {n:"Anbarasan",a:39,s:"Male",f:"Dr. Malcolm",find:["CRS-R - 6"],g:["To improve arousal and response to stimuli"]},
- {n:"Angarathinam",a:68,s:"Female",f:"Dr. Malcolm",find:["MG-ADL - 17","MGC - 46"],g:["To maintain joint range of motion in upper and lower limbs","To maintain static sitting with supported"]},
- {n:"Divya",a:37,s:"Female",f:"Dr. Malcolm",sum:"ASIA motor and sensory scores",find:["ASIA -","MOTOR:","1. UE RIGHT - 14","2. UE LEFT - 14","3. LE RIGHT - 1","4. LE LEFT - 13","SENSORY:","1. LT RIGHT - 31","2. LT LEFT - 31","3. PP RIGHT - 46","4. PP LEFT - 46"],g:["To improve fine motor skills","To improve static sitting balance"]},
- {n:"Soundhari Sakthivel",a:48,s:"Female",f:"Dr. Kavin",find:["Brunnstrom Stage - 1 (Global) - Right"],g:["To improve tone in right upper extremity","To improve trunk control and static sitting balance"]},
- {n:"Samivel",a:51,s:"Male",f:"Dr. Malcolm",find:["Brunnstrom Stage - 1 (Global) - Right"],g:["To improve tone in right upper extremity","To improve trunk control and static sitting balance"]},
- {n:"Iyyanar Balu",a:26,s:"Male",f:"Dr. Malcolm",find:["RLA - IX","FIST - 15/56"],g:["To improve voluntary movement and range of motion in upper limb","To normalize muscle tone in upper limbs","To improve sitting balance"]},
- {n:"Jayakumar",a:39,s:"Male",f:"Dr. Kavin",find:["CRS-R - 10","Brunnstrom Stage - 2 (Global) - Left"],g:["To improve arousal and response to stimuli","To normalize muscle tone in upper extremities"]},
- {n:"Sanjay",a:15,s:"Male",f:"Dr. Kavin",find:["RLA - III"],g:["To improve arousal and response to stimuli"]},
- {n:"Selvakumaran",a:56,s:"Male",f:"Dr. Kavin",find:["FMAUE - 20/66","FIM - 68/126"],g:["To improve voluntary movement in right upper limb","To normalize muscle tone in right upper limb","To improve independence in transfers"]},
- {n:"Usha Devi",a:44,s:"Female",f:"Dr. Malcolm",find:["CRS-R - 10","Brunnstrom Stage - 2 (Global) - Left"],g:["To improve arousal and response to stimuli","To normalize muscle tone in upper extremities"]}
-].sort(function(x,y){return x.n.localeCompare(y.n)});
+(function(){
+'use strict';
 
-var q=document.getElementById("q"), dt=document.getElementById("date"), facVal="";
-var segBtns=document.querySelectorAll(".seg button");
-var list=document.getElementById("list"), count=document.getElementById("count");
+/* Paste the Apps Script web app URL (ends in /exec) here. It is not a secret; access is controlled by staff PINs. */
+var API_URL = 'https://script.google.com/macros/s/AKfycbxPKeRV7ylzAmyw4y0iw9NqcqBVL-woxp0pK8hQ3Q-DRrqRLFqez5BnG9n70PEvY-zgCA/exec';
 
-function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-dt.value="2026-11-01";
+var AUTH_KEY = 'srrc-session-auth';
+var CACHE_KEY = 'srrc-patient-cache';
+var DAYTIMES = ['Forenoon', 'Afternoon'];
+var REFRESH_AFTER_MS = 60000;
 
-function patientType(p){return p.type||"In-patient"}
+var state = {
+  auth: null, user: null, patients: [], sessions: {},
+  faculty: '', term: '', adminMode: false, showArchived: false,
+  offline: false, loadedAt: 0, loading: false,
+  current: null, editing: null, reqId: null
+};
 
-function link(p){
-  var u=new URLSearchParams();
-  u.set("usp","pp_url");
-  u.set("entry.911981136",p.n);
-  u.set("entry.764809273",String(p.a));
-  u.set("entry.1879503323",p.s);
-  u.set("entry.196530438",patientType(p));
-  u.set("entry.1802756912",p.f);
-  u.set("entry.1894555099",dt.value||"2026-11-01");
-  u.set("entry.1415996385",p.find.join("\n"));
-  u.set("entry.2089477400",p.g.join("\n"));
-  return FORM+"?"+u.toString();
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function makeErr(code, message){ var e = new Error(message); e.code = code; return e; }
+function keyOf(name){ return String(name).trim().toLowerCase(); }
+function uuid(){ return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(16).slice(2); }
+function save(k, v){ try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function read(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }
+function fmtDate(iso){ if (!iso) return 'Not set'; var p = iso.split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : iso; }
+function show(node, on){ node.hidden = !on; }
+function setText(id, msg){ var n = $(id); n.textContent = msg || ''; n.hidden = !msg; }
+
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 3500);
 }
-function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+
+/* ---------------------------------- API ---------------------------------- */
+function call(action, payload, authOverride){
+  if (API_URL.indexOf('PASTE') === 0) return Promise.reject(makeErr('CONFIG', 'API_URL is not set in therapy-session-entry.html.'));
+  var a = authOverride || state.auth;
+  if (!a) return Promise.reject(makeErr('AUTH', 'Please sign in.'));
+  var body = Object.assign({ action: action, email: a.email, pin: a.pin }, payload || {});
+  var ctl = new AbortController();
+  var timer = setTimeout(function(){ ctl.abort(); }, 30000);
+  return fetch(API_URL, { method: 'POST', body: JSON.stringify(body), signal: ctl.signal, redirect: 'follow' })
+    .then(function(r){ if (!r.ok) throw makeErr('NETWORK', 'Server returned ' + r.status + '.'); return r.json(); })
+    .then(function(j){ if (!j || !j.ok) throw makeErr((j && j.code) || 'ERROR', (j && j.error) || 'Request failed.'); return j; })
+    .catch(function(e){
+      if (e && e.name === 'AbortError') throw makeErr('NETWORK', 'Timed out. Check your connection and retry.');
+      if (e instanceof TypeError) throw makeErr('NETWORK', 'Cannot reach the server. Check your connection.');
+      throw e;
+    })
+    .then(function(v){ clearTimeout(timer); return v; }, function(e){ clearTimeout(timer); throw e; });
+}
+
+/* ------------------------------- Data loading ------------------------------ */
+function applyData(j){
+  state.user = j.user; state.patients = j.patients || []; state.sessions = j.sessions || {};
+  state.offline = false; state.loadedAt = Date.now();
+  save(CACHE_KEY, { email: state.auth.email, user: j.user, patients: state.patients, sessions: state.sessions });
+}
+
+function refresh(authOverride){
+  if (state.loading) return Promise.resolve();
+  state.loading = true;
+  $('refreshBtn').disabled = true;
+  return call('list', { includeArchived: state.adminMode && state.showArchived }, authOverride)
+    .then(function(j){ applyData(j); showApp(); })
+    .catch(function(e){
+      if (e.code === 'AUTH' || e.code === 'LOCKED') throw e;
+      var cache = read(CACHE_KEY);
+      if (cache && state.auth && cache.email === state.auth.email) {
+        state.user = cache.user; state.patients = cache.patients; state.sessions = {}; state.offline = true;
+        showApp();
+        return;
+      }
+      throw e;
+    })
+    .then(function(v){ state.loading = false; $('refreshBtn').disabled = false; return v; },
+          function(e){ state.loading = false; $('refreshBtn').disabled = false; throw e; });
+}
+
+/* --------------------------------- Sign in --------------------------------- */
+function showAuth(msg){
+  show($('auth'), true); show($('app'), false); show($('stats'), false);
+  setText('authErr', msg || '');
+  $('authBtn').disabled = false; $('authBtn').textContent = 'Sign in';
+}
+
+function showApp(){
+  show($('auth'), false); show($('app'), true); show($('stats'), true);
+  $('whoName').textContent = state.user.name;
+  $('whoRole').textContent = state.user.designation + ' | ' + state.user.email;
+  show($('adminToggle'), !!state.user.admin);
+  if (!state.user.admin) { state.adminMode = false; }
+  $('adminToggle').setAttribute('aria-pressed', String(state.adminMode));
+  $('adminToggle').textContent = state.adminMode ? 'Admin mode: ON' : 'Admin mode';
+  show($('adminTools'), state.adminMode);
+  var b = $('banner');
+  if (state.offline) { b.textContent = 'Offline: showing the last saved patient list. Reconnect and tap Refresh before submitting.'; b.hidden = false; }
+  else { b.hidden = true; }
+  render();
+}
+
+function signOut(){
+  state.auth = null; state.user = null; state.patients = []; state.sessions = {}; state.adminMode = false; state.showArchived = false;
+  save(AUTH_KEY, null); save(CACHE_KEY, null);
+  $('authPin').value = '';
+  showAuth('');
+}
+
+$('authForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var auth = { email: $('authEmail').value.trim().toLowerCase(), pin: $('authPin').value.trim() };
+  $('authBtn').disabled = true; $('authBtn').textContent = 'Signing in...'; setText('authErr', '');
+  state.auth = auth;
+  refresh(auth).then(function(){
+    if ($('authRemember').checked) save(AUTH_KEY, auth);
+  }).catch(function(e){
+    state.auth = null;
+    showAuth(e.message);
+  });
+});
+$('signOutBtn').addEventListener('click', signOut);
+$('refreshBtn').addEventListener('click', function(){
+  refresh().then(function(){ toast('List refreshed'); }).catch(function(e){ handleAuthLoss(e); });
+});
+
+function handleAuthLoss(e){
+  if (e.code === 'AUTH' || e.code === 'LOCKED') { signOut(); showAuth(e.message); }
+  else toast(e.message);
+}
+
+/* --------------------------------- Rendering -------------------------------- */
+function activePatients(){ return state.patients.filter(function(p){ return p.active; }); }
+
+function renderStats(){
+  var act = activePatients();
+  $('inpatient').textContent = act.filter(function(p){ return p.status === 'In-patient'; }).length;
+  $('outpatient').textContent = act.filter(function(p){ return p.status === 'Out-patient'; }).length;
+}
+
+function renderSeg(){
+  var seg = $('seg');
+  var names = [];
+  state.patients.forEach(function(p){ if (p.faculty && names.indexOf(p.faculty) < 0) names.push(p.faculty); });
+  names.sort();
+  if (state.faculty && names.indexOf(state.faculty) < 0) state.faculty = '';
+  seg.textContent = '';
+  [''].concat(names).forEach(function(f){
+    var b = el('button', '', f || 'All'); b.type = 'button';
+    b.setAttribute('aria-pressed', String(f === state.faculty));
+    b.addEventListener('click', function(){ state.faculty = f; render(); });
+    seg.appendChild(b);
+  });
+  var dl = $('facList'); dl.textContent = '';
+  names.forEach(function(n){ var o = document.createElement('option'); o.value = n; dl.appendChild(o); });
+}
 
 function render(){
-  var term=q.value.trim().toLowerCase(), f=facVal;
-  var rows=P.filter(function(p){return (!f||p.f===f)&&(!term||p.n.toLowerCase().indexOf(term)>-1)});
-  list.textContent="";
+  renderStats(); renderSeg();
+  var term = state.term.trim().toLowerCase();
+  var rows = state.patients.filter(function(p){
+    return (!state.faculty || p.faculty === state.faculty) && (!term || p.name.toLowerCase().indexOf(term) > -1);
+  }).sort(function(a, b){ return a.name.localeCompare(b.name); });
+
+  var list = $('list'); list.textContent = '';
   rows.forEach(function(p){
-    var li=document.createElement("li"), a=el("a","row"+(p.f==="Dr. Malcolm"?" malcolm":""));
-    a.href=link(p); a.target="_blank"; a.rel="noopener";
-    a.setAttribute("aria-label","Open session form for "+p.n);
-    var left=el("div"); left.appendChild(el("div","name",p.n)); left.appendChild(el("div","meta",p.a+" years, "+p.s+", In-patient"));
-    a.appendChild(left);
-    a.appendChild(el("div","find",p.sum||p.find.join("; ")));
-    var act=el("div","act"); act.appendChild(el("span","chip"+(p.f==="Dr. Malcolm"?" malcolm":""),p.f));
-    var icon=el("span","open-icon"); icon.setAttribute("aria-hidden","true"); icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>'; act.appendChild(icon); a.appendChild(act);
-    li.appendChild(a); list.appendChild(li);
+    var li = el('li', 'item' + (p.active ? '' : ' archived'));
+    var btn = el('button', 'row'); btn.type = 'button'; btn.disabled = !p.active || state.offline;
+    btn.setAttribute('aria-label', 'Log a session for ' + p.name);
+    var left = el('div'); left.appendChild(el('div', 'name', p.name));
+    left.appendChild(el('div', 'meta', p.age + ' years, ' + p.sex + ', ' + p.status + (p.active ? '' : ' (archived)')));
+    btn.appendChild(left);
+    var summary = p.findings.length ? p.findings.join('; ') : 'No findings entered';
+    btn.appendChild(el('div', 'find', summary));
+    var act = el('div', 'act');
+    act.appendChild(el('span', 'chip' + (p.faculty === 'Dr. Malcolm' ? ' malcolm' : ''), p.faculty));
+    var today = el('div', 'today'), s = state.sessions[keyOf(p.name)] || {};
+    DAYTIMES.forEach(function(d){
+      var n = (s[d] || []).length;
+      var c = el('span', 'dchip' + (n ? ' done' : ''), d === 'Forenoon' ? 'FN' : 'AN');
+      c.setAttribute('aria-label', d + (n ? ' logged today' : ' not yet logged today'));
+      today.appendChild(c);
+    });
+    if (p.active) act.appendChild(today);
+    btn.appendChild(act);
+    btn.addEventListener('click', function(){ openSession(p); });
+    li.appendChild(btn);
+    if (state.adminMode) {
+      var ed = el('button', 'btn edit', 'Edit'); ed.type = 'button';
+      ed.setAttribute('aria-label', 'Edit ' + p.name);
+      ed.addEventListener('click', function(){ openPatient(p); });
+      li.appendChild(ed);
+    }
+    list.appendChild(li);
   });
-  if(!rows.length){var li=document.createElement("li");li.appendChild(el("div","empty","No patients match. Clear the search or choose all faculty."));list.appendChild(li)}
-  count.textContent=rows.length+" of "+P.length+" patients";
+  if (!rows.length) { var e = el('li'); e.appendChild(el('div', 'empty', 'No patients match. Clear the search or choose all faculty.')); list.appendChild(e); }
+  $('count').textContent = rows.length + ' of ' + state.patients.length + ' patients';
 }
-q.addEventListener("input",render); dt.addEventListener("change",render);
-segBtns.forEach(function(b){b.addEventListener("click",function(){facVal=b.getAttribute("data-f");segBtns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});render()})});
-document.getElementById("inpatient").textContent=P.filter(function(p){return patientType(p)==="In-patient"}).length;
-document.getElementById("outpatient").textContent=P.filter(function(p){return patientType(p)==="Out-patient"}).length;
-render();
+
+$('q').addEventListener('input', function(){ state.term = $('q').value; render(); });
+
+/* ------------------------------- Session dialog ------------------------------ */
+function buildPicks(){
+  var day = $('dayPick');
+  DAYTIMES.forEach(function(d){
+    var lab = el('label'); var inp = document.createElement('input');
+    inp.type = 'radio'; inp.name = 'daytime'; inp.value = d; inp.required = true;
+    inp.addEventListener('change', updateWarn);
+    lab.appendChild(inp); lab.appendChild(el('span', '', d)); day.appendChild(lab);
+  });
+  var coop = $('coopPick');
+  for (var i = 1; i <= 10; i++) {
+    var l = el('label'); var r = document.createElement('input');
+    r.type = 'radio'; r.name = 'coop'; r.value = String(i);
+    l.appendChild(r); l.appendChild(el('span', '', String(i))); coop.appendChild(l);
+  }
+}
+buildPicks();
+
+function checkedValue(name){
+  var n = document.querySelector('#sessionForm input[name="' + name + '"]:checked');
+  return n ? n.value : '';
+}
+
+function updateWarn(){
+  var p = state.current, d = checkedValue('daytime'), w = $('sWarn'), btn = $('sSubmit');
+  var by = p && d ? ((state.sessions[keyOf(p.name)] || {})[d] || []) : [];
+  if (by.length) {
+    w.textContent = d + ' session already logged today for this patient (by ' + by.join(', ') + '). Submit again only if this is a different session.';
+    w.hidden = false; btn.textContent = 'Submit anyway';
+  } else { w.hidden = true; btn.textContent = 'Submit session'; }
+}
+
+function openSession(p){
+  state.current = p; state.reqId = null;
+  $('sTitle').textContent = p.name;
+  $('sMeta').textContent = p.age + ' years, ' + p.sex + ', ' + p.status;
+  var kv = $('sKv'); kv.textContent = '';
+  [['Faculty lead', p.faculty], ['Previous assessment', fmtDate(p.prevDate)],
+   ['Findings', p.findings.join('\n') || 'None'], ['Goals', p.goals.join('\n') || 'None']].forEach(function(r){
+    kv.appendChild(el('dt', '', r[0])); kv.appendChild(el('dd', '', r[1]));
+  });
+  $('sLogging').textContent = 'Logging as ' + state.user.name + ' (' + state.user.designation + ')';
+  $('sessionForm').reset(); setText('sErr', ''); $('sWarn').hidden = true;
+  $('sSubmit').disabled = false; $('sSubmit').textContent = 'Submit session';
+  $('sessionDlg').showModal();
+}
+
+$('sessionForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var p = state.current; if (!p) return;
+  var day = checkedValue('daytime'), coop = checkedValue('coop'), text = $('sIntervention').value.trim();
+  if (!day) return setText('sErr', 'Choose Forenoon or Afternoon.');
+  if (text.length < 3) return setText('sErr', 'Describe the intervention given.');
+  if (!coop) return setText('sErr', 'Choose a patient cooperation score from 1 to 10.');
+  setText('sErr', '');
+  if (!state.reqId) state.reqId = uuid(); /* reused on retry so a double send cannot save twice */
+  var btn = $('sSubmit'); btn.disabled = true; btn.textContent = 'Saving...';
+  call('submit', { patientName: p.name, daytime: day, intervention: text, cooperation: Number(coop), reqId: state.reqId })
+    .then(function(){
+      $('sessionDlg').close();
+      toast('Saved: ' + p.name + ' (' + day + ')');
+      state.reqId = null;
+      return refresh().catch(function(){});
+    })
+    .catch(function(e){
+      btn.disabled = false; updateWarn();
+      if (e.code === 'AUTH' || e.code === 'LOCKED') { $('sessionDlg').close(); handleAuthLoss(e); return; }
+      setText('sErr', e.message + (e.code === 'NETWORK' ? ' Your entry is kept; tap Submit to retry.' : ''));
+    });
+});
+
+/* -------------------------------- Admin panel -------------------------------- */
+$('adminToggle').addEventListener('click', function(){
+  state.adminMode = !state.adminMode;
+  if (!state.adminMode && state.showArchived) { state.showArchived = false; $('showArchived').checked = false; refresh().catch(handleAuthLoss); return; }
+  showApp();
+});
+$('showArchived').addEventListener('change', function(){
+  state.showArchived = $('showArchived').checked;
+  refresh().catch(handleAuthLoss);
+});
+
+function openPatient(p){
+  state.editing = p || null;
+  $('pTitle').textContent = p ? 'Edit ' + p.name : 'Add patient';
+  $('pName').value = p ? p.name : ''; $('pAge').value = p ? p.age : '';
+  $('pSex').value = p ? p.sex : 'Male'; $('pStatus').value = p ? p.status : 'In-patient';
+  $('pFaculty').value = p ? p.faculty : ''; $('pDate').value = p ? p.prevDate : '';
+  $('pFindings').value = p ? p.findings.join('\n') : ''; $('pGoals').value = p ? p.goals.join('\n') : '';
+  var arch = $('pArchive'); arch.hidden = !p;
+  arch.textContent = p && !p.active ? 'Restore patient' : 'Archive (discharged)';
+  arch.className = 'btn ' + (p && !p.active ? '' : 'danger');
+  setText('pErr', ''); $('pSave').disabled = false; arch.disabled = false;
+  $('patientDlg').showModal();
+}
+$('addBtn').addEventListener('click', function(){ openPatient(null); });
+
+function lines(id){ return $(id).value.split(/\r?\n/).map(function(s){ return s.trim(); }).filter(Boolean); }
+
+$('patientForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var patient = {
+    name: $('pName').value.trim(), age: Number($('pAge').value), sex: $('pSex').value, status: $('pStatus').value,
+    faculty: $('pFaculty').value.trim(), prevDate: $('pDate').value, findings: lines('pFindings'), goals: lines('pGoals')
+  };
+  if (!patient.name) return setText('pErr', 'Patient name is required.');
+  if ($('pAge').value === '' || !isFinite(patient.age) || patient.age < 0 || patient.age > 120) return setText('pErr', 'Enter a valid age.');
+  if (!patient.faculty) return setText('pErr', 'Faculty lead is required.');
+  setText('pErr', ''); $('pSave').disabled = true;
+  call('savePatient', { original: state.editing ? state.editing.name : '', patient: patient })
+    .then(function(){ $('patientDlg').close(); toast('Patient saved'); return refresh(); })
+    .catch(function(e){
+      $('pSave').disabled = false;
+      if (e.code === 'AUTH' || e.code === 'LOCKED' || e.code === 'FORBIDDEN') { $('patientDlg').close(); handleAuthLoss(e); return; }
+      setText('pErr', e.message);
+    });
+});
+
+$('pArchive').addEventListener('click', function(){
+  var p = state.editing; if (!p) return;
+  var restoring = !p.active;
+  if (!restoring && !window.confirm('Archive ' + p.name + '? They will disappear from the session list. History is kept and you can restore them.')) return;
+  $('pArchive').disabled = true;
+  call('setPatientActive', { name: p.name, active: restoring })
+    .then(function(){ $('patientDlg').close(); toast(restoring ? 'Patient restored' : 'Patient archived'); return refresh(); })
+    .catch(function(e){ $('pArchive').disabled = false; setText('pErr', e.message); });
+});
+
+$('bulkDateBtn').addEventListener('click', function(){
+  $('dInfo').textContent = 'Sets the previous-assessment date on all ' + activePatients().length + ' active patients. Use this on the monthly reassessment day.';
+  $('dDate').value = ''; setText('dErr', ''); $('dSave').disabled = false;
+  $('dateDlg').showModal();
+});
+$('dateForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var d = $('dDate').value;
+  if (!d) return setText('dErr', 'Choose a date.');
+  $('dSave').disabled = true;
+  call('setAllAssessmentDates', { date: d })
+    .then(function(j){ $('dateDlg').close(); toast('Updated ' + j.updated + ' patients'); return refresh(); })
+    .catch(function(e){ $('dSave').disabled = false; setText('dErr', e.message); });
+});
+
+document.querySelectorAll('dialog [data-close]').forEach(function(b){
+  b.addEventListener('click', function(){ b.closest('dialog').close(); });
+});
+
+/* ---------------------------------- Boot ---------------------------------- */
+document.addEventListener('visibilitychange', function(){
+  if (document.visibilityState === 'visible' && state.auth && !state.loading && Date.now() - state.loadedAt > REFRESH_AFTER_MS
+      && !document.querySelector('dialog[open]')) {
+    refresh().catch(handleAuthLoss);
+  }
+});
+
+var saved = read(AUTH_KEY);
+if (saved && saved.email && saved.pin) {
+  state.auth = saved;
+  show($('auth'), false);
+  refresh().catch(function(e){
+    state.auth = null;
+    if (e.code === 'AUTH' || e.code === 'LOCKED') save(AUTH_KEY, null);
+    showAuth(e.message);
+  });
+} else {
+  showAuth('');
+}
+})();
 </script>
 </body>
 </html>
